@@ -1,0 +1,478 @@
+/* =========================================
+   EY ELEVEL - RESPONSIVE STYLESHEET
+========================================= */
+
+/* GLOBAL */
+
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    color-scheme: dark;
+    font-family: Inter, system-ui, Arial, sans-serif;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    background: #0b1020;
+    color: #eef2ff;
+    overflow: hidden;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+header {
+    height: 55px;
+    text-align: center;
+    padding: 3px 10px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 1.5rem;
+    letter-spacing: 0.06em;
+}
+
+header p {
+    display: none;
+}
+
+/* =========================================
+   MAIN LAYOUT
+========================================= */
+
+.layout {
+    width: 100%;
+    height: calc(100% - 55px);
+
+    padding: 8px 14px 14px;
+
+    display: grid;
+
+    grid-template-columns: minmax(300px, 380px) minmax(0, 1fr);
+
+    gap: 14px;
+
+    align-items: stretch;
+}
+
+/* =========================================
+   PANELS
+========================================= */
+
+.panel {
+    min-width: 0;
+    min-height: 0;
+
+    padding: 14px;
+
+    background: #151d32;
+
+    border: 1px solid #293653;
+    border-radius: 14px;
+
+    box-shadow: 0 12px 35px #0004;
+}
+
+.panel h2 {
+    margin: 0 0 8px;
+    font-size: 1.2rem;
+}
+
+p {
+    line-height: 1.4;
+}
+
+/* =========================================
+   LEFT PANEL - CAMERA AND CALIBRATION
+========================================= */
+
+#setupPanel {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+
+    overflow-y: auto;
+}
+
+#setupPanel > p {
+    margin: 2px 0;
+    font-size: 0.85rem;
+    color: #a9badb;
+}
+
+/* CAMERA */
+
+.camera {
+    width: 100%;
+
+    height: clamp(190px, 34vh, 300px);
+    min-height: 190px;
+
+    aspect-ratio: auto;
+
+    overflow: hidden;
+
+    background: #050914;
+
+    border-radius: 12px;
+}
+
+.camera video {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transform: scaleX(-1);
+}
+
+/* CAMERA STATUS */
+
+#cameraStatus,
+#faceStatus,
+#calibrationStatus {
+    font-size: 0.85rem;
+    color: #a9badb;
+}
+
+/* CALIBRATION STEPS */
+
+.step {
+    padding: 10px;
+    margin: 2px 0;
+
+    border: 1px solid #2b3b5e;
+    border-radius: 10px;
+}
+
+.step h3 {
+    margin: 0 0 5px;
+    font-size: 0.95rem;
+}
+
+.step p {
+    margin: 4px 0 8px;
+
+    color: #a9badb;
+    font-size: 0.8rem;
+}
+
+.step span {
+    font-size: 0.8rem;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+button {
+    min-height: 40px;
+
+    padding: 9px 13px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: #79e0c3;
+    color: #08101f;
+
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+button:hover:not(:disabled) {
+    opacity: 0.85;
+}
+
+button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+#startGameButton {
+    width: 100%;
+
+    margin-top: 5px;
+
+    background: #a5b4fc;
+}
+
+/* =========================================
+   RIGHT PANEL - GAME
+========================================= */
+
+.game-panel {
+    min-width: 0;
+    min-height: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    overflow: hidden;
+
+    position:relative;
+}
+
+/* GAME HEADER */
+
+.game-heading {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 10px;
+
+    margin-bottom: 10px;
+}
+
+.game-heading h2 {
+    margin: 0;
+}
+
+.game-heading strong {
+    color: #79e0c3;
+}
+
+/* GAME CANVAS */
+
+canvas {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    max-height: calc(100% - 100px);
+
+    aspect-ratio: 9 / 5;
+
+    object-fit: contain;
+
+    background: #080e1c;
+
+    border: 1px solid #33415f;
+    border-radius: 12px;
+}
+
+/* GAME CONTROLS */
+
+.row {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+}
+
+.game-panel .row:last-of-type {
+    margin-top: 12px;
+}
+
+#gameStatus {
+    color: #a9badb;
+    font-size: 0.9rem;
+}
+
+.muted {
+    color: #9aa8c7;
+    font-size: 0.8rem;
+}
+
+/* HIDDEN ELEMENTS */
+
+[hidden] {
+    display: none !important;
+}
+
+/* =========================================
+   SHORT LAPTOP SCREENS
+========================================= */
+
+@media (max-height: 750px) and (min-width: 901px) {
+
+    header {
+        height: 45px;
+        padding: 2px;
+    }
+
+    header h1 {
+        font-size: 1.3rem;
+    }
+
+    .layout {
+        height: calc(100% - 45px);
+        padding: 6px 10px 10px;
+        gap: 10px;
+    }
+
+    .panel {
+        padding: 10px;
+    }
+
+    .camera {
+        height: clamp(160px, 32vh, 240px);
+        min-height: 160px;
+    }
+
+    #setupPanel {
+        gap: 5px;
+    }
+
+    .step {
+        padding: 7px;
+    }
+
+    .step p {
+        margin: 3px 0 5px;
+    }
+
+    button {
+        min-height: 36px;
+        padding: 7px 10px;
+    }
+
+    .game-heading {
+        margin-bottom: 6px;
+    }
+}
+
+/* =========================================
+   TABLETS
+========================================= */
+
+@media (max-width: 900px) {
+
+    html,
+    body {
+        height: auto;
+        min-height: 100%;
+        overflow: auto;
+    }
+
+    header {
+        height: auto;
+        padding: 12px;
+    }
+
+    .layout {
+        width: 100%;
+        height: auto;
+
+        padding: 10px;
+
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 12px;
+    }
+
+    .panel {
+        overflow: visible;
+    }
+
+    .camera {
+        height: auto;
+        min-height: 0;
+
+        aspect-ratio: 4 / 3;
+
+        max-height: 300px;
+    }
+
+    canvas {
+        max-height: none;
+    }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 520px) {
+
+    header h1 {
+        font-size: 1.4rem;
+    }
+
+    .layout {
+        padding: 8px;
+        gap: 10px;
+    }
+
+    .panel {
+        padding: 12px;
+        border-radius: 12px;
+    }
+
+    .camera {
+        max-height: 220px;
+    }
+
+    .row {
+        align-items: flex-start;
+    }
+
+    button {
+        min-height: 44px;
+    }
+
+    canvas {
+        width: 100%;
+        height: auto;
+    }
+
+    .step {
+        padding: 10px;
+    }
+}
+
+/* =========================================
+   GAME OVER - CENTER RESTART BUTTON
+========================================= */
+
+#restartButton {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    z-index: 10;
+
+    min-width: 150px;
+    min-height: 55px;
+
+    padding: 14px 25px;
+
+    font-size: 1.1rem;
+    font-weight: 800;
+
+    background: #79e0c3;
+    color: #08101f;
+
+    border: 2px solid white;
+    border-radius: 12px;
+
+    box-shadow: 0 5px 25px #0008;
+}
+
+#restartButton:hover {
+    transform: translate(-50%, -50%) scale(1.08);
+}

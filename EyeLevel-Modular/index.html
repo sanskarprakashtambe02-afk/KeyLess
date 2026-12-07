@@ -1,0 +1,109 @@
+```html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>EyeLevel</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+    <header>
+      <h1>EyeLevel</h1>
+      <p>Control the ball with your eyes or index finger</p>
+    </header>
+
+    <main class="layout">
+      <!-- Setup Panel -->
+      <section class="panel" id="setupPanel">
+        <h2>Game Setup</h2>
+        <p>Keep the webcam still and make sure your face or hand is visible.</p>
+
+        <!-- Camera Preview -->
+        <div class="camera">
+          <video id="webcam" autoplay playsinline muted></video>
+        </div>
+
+        <p id="cameraStatus">Starting camera…</p>
+        <p id="faceStatus">Waiting for face…</p>
+
+        <!-- Control Mode Selection -->
+        <div class="step">
+          <h3>Choose your control mode</h3>
+
+          <label for="controlModeSelect">
+            How do you want to control the ball?
+          </label>
+
+          <select id="controlModeSelect">
+            <option value="eye">👁️ Eye Control</option>
+            <option value="finger">☝️ Finger Control</option>
+          </select>
+        </div>
+
+        <!-- TOP Calibration -->
+        <div class="step">
+          <h3>1. TOP position</h3>
+          <p>
+            Move your selected control (eyes or index finger) to the top
+            position and hold still.
+          </p>
+
+          <button id="captureTopButton">Capture TOP</button>
+          <span id="topStatus">Not captured</span>
+        </div>
+
+        <!-- BOTTOM Calibration -->
+        <div class="step">
+          <h3>2. BOTTOM position</h3>
+          <p>
+            Move your selected control to the bottom position and hold still.
+          </p>
+
+          <button id="captureBottomButton" disabled>
+            Capture BOTTOM
+          </button>
+
+          <span id="bottomStatus">Capture TOP first</span>
+        </div>
+
+        <p id="calibrationStatus">
+          Complete both captures to unlock the game.
+        </p>
+
+        <button id="startGameButton" disabled>Start game</button>
+      </section>
+
+      <!-- Game Panel -->
+      <section class="panel">
+        <div class="row">
+          <h2>Game</h2>
+          <b>Score: <span id="scoreValue">0</span></b>
+        </div>
+
+        <canvas id="gameCanvas" width="900" height="500"></canvas>
+
+        <div class="row">
+          <span id="gameStatus">Complete calibration to begin.</span>
+
+          <span>
+            <button id="restartButton" hidden>Restart</button>
+            <button id="recalibrateButton" hidden>
+              Recalibrate
+            </button>
+          </span>
+        </div>
+
+        <p class="muted">
+          <span id="positionLabel">Eye level:</span>
+          <span id="eyeLevelValue">—</span>
+          · Normalized: <span id="normalizedValue">—</span>
+        </p>
+      </section>
+    </main>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>
+```
